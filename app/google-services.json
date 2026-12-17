@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "660028381365",
+    "project_id": "prak12-96cbf",
+    "storage_bucket": "prak12-96cbf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:660028381365:android:c71536bc0aff4a77ff46fc",
+        "android_client_info": {
+          "package_name": "com.example.firebasequest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8oGDYhs8VyxvMYKCQZzD1-SKfwXxkNiI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:660028381365:android:8b5dda5a8991f8ebff46fc",
+        "android_client_info": {
+          "package_name": "com.example.pertemuan14"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8oGDYhs8VyxvMYKCQZzD1-SKfwXxkNiI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
