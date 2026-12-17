@@ -54,6 +54,9 @@ class FirebaseRepositorySiswa : RepositorySiswa {
                 )
             }
         } catch (e: Exception) {
+            println("Gagal baca satu siswa : ${e.message}")
             null
         }
     }
+
+    override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
