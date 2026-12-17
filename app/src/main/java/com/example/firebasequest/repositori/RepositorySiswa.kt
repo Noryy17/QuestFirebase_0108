@@ -21,4 +21,14 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             collection.get().await().documents.map { doc ->
                 Siswa(
                     id = doc.getLong("id")?.toLong() ?: 0,
-                    nama = doc.getString("nama") ?: "",
+                    name = doc.getString("nama") ?: "",
+                    alamat = doc.getString("alamat") ?: "",
+                    telpon = doc.getString("telpon") ?: ""
+                )
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+
