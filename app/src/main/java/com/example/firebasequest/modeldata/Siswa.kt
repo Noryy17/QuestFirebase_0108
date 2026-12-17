@@ -2,21 +2,21 @@ package com.example.firebasequest.modeldata
 
 data class Siswa(
     val id: Long = 0,
-    val name: String = "",
+    val nama: String = "",
     val alamat: String = "",
     val telpon: String = ""
 )
 
 data class DetailSiswa(
     val id: Long = 0,
-    val name: String = "",
+    val nama: String = "",
     val alamat: String = "",
     val telpon: String = ""
 )
 
-fun DetailSiswa.toDataSiswa(): Siswa = Siswa(id, name, alamat, telpon)
+fun DetailSiswa.toDataSiswa(): Siswa = Siswa(id, nama, alamat, telpon)
 
-fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, name, alamat, telpon)
+fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, nama, alamat, telpon)
 
 data class UIStateSiswa(
     val detailSiswa: DetailSiswa = DetailSiswa(),
