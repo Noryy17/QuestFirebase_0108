@@ -21,7 +21,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             collection.get().await().documents.map { doc ->
                 Siswa(
                     id = doc.getLong("id")?.toLong() ?: 0,
-                    name = doc.getString("nama") ?: "",
+                    name = doc.getString("name") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
                 )
@@ -35,7 +35,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         val docRef = if (siswa.id == 0L) collection.document() else collection.document(siswa.id.toString())
         val data = hashMapOf(
             "id" to (siswa.id.takeIf { it != 0L } ?: docRef.id.hashCode()),
-            "nama" to siswa.name,
+            "name" to siswa.name,
             "alamat" to siswa.alamat,
             "telpon" to siswa.telpon
         )
@@ -48,7 +48,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             query.documents.firstOrNull()?.let { doc ->
                 Siswa(
                     id = doc.getLong("id")?.toLong() ?: 0,
-                    name = doc.getString("nama") ?: "",
+                    name = doc.getString("name") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
                 )
@@ -60,3 +60,21 @@ class FirebaseRepositorySiswa : RepositorySiswa {
     }
 
     override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
+        val docQuery = collection.whereEqualTo("id", id).get().await()
+        val docId = docQuery.documents.firstOrNull()?.id ?: return
+        collection.document(docId).set(
+            mapOf(
+                "id" to siswa.id,
+                "name" to siswa.name,
+                "alamat" to siswa.alamat,
+                "telpon" to siswa.telpon
+            )
+        ).await()
+    }
+
+    override suspend fun hapusSatuSiswa(id: Long) {
+        val docQuery = collection.whereEqualTo("id", id).get().await()
+        val docId = docQuery.documents.firstOrNull()?.id ?: return
+        collection.document(docId).delete().await()
+    }
+}
