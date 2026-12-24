@@ -5,9 +5,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.firebasequest.modeldata.UIStateSiswa
+import com.example.firebasequest.modeldata.toUiStateSiswa
 import com.example.firebasequest.repositori.RepositorySiswa
 import com.example.firebasequest.view.route.DestinasiDetail
+import kotlinx.coroutines.launch
 
 class EditViewModel(savedStateHandle: SavedStateHandle,private val repositorySiswa:
     RepositorySiswa): ViewModel() {
@@ -17,4 +20,10 @@ class EditViewModel(savedStateHandle: SavedStateHandle,private val repositorySis
     private val idSiswa: Long =
         savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
             ?: error("idSiswa tidak ditemukan di SavedStateHandle")
+    init {
+        viewModelScope.launch {
+            uiStateSiswa = repositorySiswa.getSatuSiswa(idSiswa)!!
+                .toUiStateSiswa(true)
+        }
+    }
 }
