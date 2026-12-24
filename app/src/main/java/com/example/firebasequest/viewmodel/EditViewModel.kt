@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.firebasequest.modeldata.DetailSiswa
 import com.example.firebasequest.modeldata.UIStateSiswa
+import com.example.firebasequest.modeldata.toDataSiswa
 import com.example.firebasequest.modeldata.toUiStateSiswa
 import com.example.firebasequest.repositori.RepositorySiswa
 import com.example.firebasequest.view.route.DestinasiDetail
@@ -35,6 +36,16 @@ class EditViewModel(savedStateHandle: SavedStateHandle,private val repositorySis
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa ): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
+    suspend fun editSatuSiswa(){
+        if (validasiInput(uiStateSiswa.detailSiswa)){
+            try {
+                repositorySiswa.editSatuSiswa(idSiswa,uiStateSiswa.detailSiswa.toDataSiswa())
+                println("Update Sukses: $idSiswa")
+            } catch (e: Exception) {
+                println("Update Error: ${e.message}")
+            }
         }
     }
 }
